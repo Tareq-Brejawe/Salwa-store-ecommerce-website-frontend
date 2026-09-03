@@ -44,6 +44,8 @@ const Btn: React.FC<{
             className={`${responsive ? "lg:hidden block" : "lg:block hidden"} `}
           >
             <Button
+              id={text}
+              aria-label={text}
               onClick={fun}
               disabled={isPending}
               shape={shape}
@@ -57,6 +59,8 @@ const Btn: React.FC<{
       ) : (
         <div>
           <Button
+            id={text}
+            aria-label={text}
             onClick={fun}
             className={`${styles}`}
             htmlType={htmlType}

@@ -1,8 +1,7 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useEffect } from "react";
+
+import React from "react";
 import Image from "next/image";
 import laptops from "@/shared/api/laptops";
 import accessories from "@/shared/api/accessories";
@@ -13,26 +12,38 @@ import ProductCard from "@/entities/product/ui/ProductCard";
 import { useTranslations } from "next-intl";
 
 const ProductAds: React.FC = () => {
-  const [itemsId, setItemsId] = React.useState<number[]>([]);
   const { wishlist } = useWishlistStore();
   const t = useTranslations("Ads");
-  useEffect(() => {
-    const list = wishlist.map((item) => item.id);
-    setItemsId(list);
-  }, [wishlist]);
+  const itemsId = wishlist.map((item) => item.id);
 
   return (
     <div className="w-full lg:px-20 px-5 py-4">
       <div className="flex xl:flex-row flex-col justify-between gap-y-4 gap-x-2">
         <div className="flex xl:flex-col flex-row sm:flex-nowrap flex-wrap justify-start gap-4">
           <div className="2xl:w-sm xl:w-xs w-full relative">
-            <Image src={ad2} alt="ad2" className="rounded-lg h-full" />
+            <Image
+              property="0"
+              src={ad1}
+              alt="Salwa Store advertisement 1"
+              width={600}
+              height={400}
+              sizes="(max-width: 1280px) 100vw, 350px"
+              className="h-full w-full rounded-lg object-cover"
+            />
             <span className="absolute pb-0.5 bg-yellow-300 px-3 rounded-full top-2 right-2">
               {t("Paid")}
             </span>
           </div>
           <div className="2xl:w-sm xl:w-xs w-full relative">
-            <Image src={ad1} alt="ad2" className="rounded-lg h-full" />
+            <Image
+              property="1"
+              src={ad2}
+              alt="Salwa Store advertisement 2"
+              width={600}
+              height={400}
+              sizes="(max-width: 1280px) 100vw, 350px"
+              className="h-full w-full rounded-lg object-cover"
+            />
             <span className="absolute pb-0.5 bg-yellow-300 px-3 rounded-full top-2 right-2">
               {t("Paid")}
             </span>

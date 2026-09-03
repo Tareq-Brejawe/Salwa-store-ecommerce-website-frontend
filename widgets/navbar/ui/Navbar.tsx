@@ -1,6 +1,5 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
-import React, { useEffect } from "react";
+import React from "react";
 import { Flex } from "antd";
 import { LuHeart, LuLanguages, LuShoppingCart } from "react-icons/lu";
 import { SlUser } from "react-icons/sl";
@@ -25,7 +24,6 @@ const Navbar: React.FC = () => {
   const [showMenu, setShowMenu] = React.useState(false);
   const [firstMenuOpen, setFirstMenuOpen] = React.useState(false);
   const [secondMenuOpen, setSecondMenuOpen] = React.useState(false);
-  const [totalItems, setTotalItems] = React.useState<number>(0);
   const [ItemMenu, setItemMenu] = React.useState<string>("");
   const { wishlist } = useWishlistStore();
   const { cart } = useCartStore();
@@ -35,14 +33,7 @@ const Navbar: React.FC = () => {
   const t = useTranslations("Header");
   const T = useTranslations("Tabs");
 
-  useEffect(() => {
-    const items = cart.map((item) => item.amount);
-    let Items = 0;
-    for (let i = 0; i < items.length; i++) {
-      Items += items[i];
-    }
-    setTotalItems(Items);
-  }, [cart]);
+  const totalItems = cart.reduce((total, item) => total + item.amount, 0);
 
   const toggleLanguage = () => {
     // If current language is English, switch to Arabic, and vice versa
